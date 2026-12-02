@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "author": "",
+  "license": "ISC",
   "scripts": {
     "dev": "npm run services:up && npm run services:wait:database && npm run migrations:up && next dev",
     "test": "npm run services:up && concurrently -n next,jest --hide next -k -s command-jest \"next dev\" \"jest --runInBand --verbose\"",
@@ -21,8 +23,6 @@
     "prepare": "husky",
     "commit": "cz"
   },
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@primer/primitives": "11.9.0",
     "@primer/react": "38.32.0",

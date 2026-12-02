@@ -1,6 +1,6 @@
 import database from "infra/database.js";
 import email from "infra/email.js";
-import { ForbiddenError } from "infra/errors.js";
+import { ForbiddenError, NotFoundError } from "infra/errors.js";
 import webserver from "infra/webserver.js";
 import authorization from "models/authorization.js";
 import user from "models/user.js";
@@ -67,6 +67,14 @@ async function findOneValidById(tokenId) {
       values: [tokenId],
     });
 
+    if (results.rowCount === 0) {
+      throw new NotFoundError({
+        message:
+          "O token de ativação utilizado não foi encontrado no sistema ou expirou.",
+        action: "Faça um novo cadastro.",
+      });
+    }
+
     return results.rows[0];
   }
 }
@@ -120,6 +128,7 @@ const activation = {
   findOneValidById,
   markTokenAsUsed,
   activateUserByUserId,
+  EXPIRATION_IN_MILLISECONDS,
 };
 
 export default activation;

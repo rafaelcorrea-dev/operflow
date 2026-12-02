@@ -30,10 +30,10 @@ async function patchHandler(request, response) {
   const username = request.query.username;
   const userInputValues = request.body;
 
-  const userTryingToPath = request.context.user;
+  const userTryingToPatch = request.context.user;
   const targetUser = await user.findOneByUsername(username);
 
-  if (!authorization.can(userTryingToPath, "update:user", targetUser)) {
+  if (!authorization.can(userTryingToPatch, "update:user", targetUser)) {
     throw new ForbiddenError({
       message: "Você não possui permissão para atualizar outro usuário.",
       action:
@@ -44,7 +44,7 @@ async function patchHandler(request, response) {
   const updatedUser = await user.update(username, userInputValues);
 
   const secureOutputValues = authorization.filterOutput(
-    userTryingToPath,
+    userTryingToPatch,
     "read:user",
     updatedUser,
   );
