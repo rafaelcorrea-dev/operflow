@@ -163,7 +163,7 @@ describe("PATCH /api/v1/activations/[token_id]", () => {
 
       expect(responseBody).toEqual({
         name: "ForbiddenError",
-        message: "Você não pode mais utilizar tokens de ativação.",
+        message: "Você não pode mais atualizar tokens de ativação.",
         action: "Entre em contato com o suporte.",
         status_code: 403,
       });
@@ -195,9 +195,9 @@ describe("PATCH /api/v1/activations/[token_id]", () => {
 
       expect(responseBody).toEqual({
         name: "ForbiddenError",
-        message: "Você não possui permissão para executar esta ação.",
+        message: "Usuário não pode executar esta operação.",
         action:
-          'Verifique se o seu usuário possui a feature "read:activation_token"',
+          'Verifique se este usuário possui a feature "read:activation_token".',
         status_code: 403,
       });
     });
