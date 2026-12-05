@@ -35,8 +35,8 @@ async function postHandler(request, response) {
   );
 
   if (migratedMigrations.length > 0) {
-    response.status(201).json(secureOutputValues);
+    return response.status(201).json(secureOutputValues);
   }
 
-  response.status(200).json(secureOutputValues);
+  return response.status(200).json(secureOutputValues);
 }

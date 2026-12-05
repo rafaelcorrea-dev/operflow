@@ -53,7 +53,7 @@ describe("GET /api/v1/migrations", () => {
     test("Retrieving pendind migrations", async () => {
       const createdUser = await orchestrator.createUser();
       const activatedUser = await orchestrator.activateUser(createdUser);
-      orchestrator.addFeaturesToUser(createdUser, ["read:migration"]);
+      await orchestrator.addFeaturesToUser(createdUser, ["read:migration"]);
       const sessionObject = await orchestrator.createSession(activatedUser);
 
       const response = await fetch(`${webserver.origin}/api/v1/migrations`, {
