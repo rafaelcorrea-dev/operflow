@@ -10,14 +10,14 @@ describe("infra/email.js", () => {
     await orchestrator.deleteAllEmails();
 
     await email.send({
-      from: "OperFlow <contato@operflow.com.br>",
+      from: "Operflow <contato@operflow.com.br>",
       to: "contato@curso.dev",
       subject: "Teste de assunto",
       text: "Teste de corpo.",
     });
 
     await email.send({
-      from: "OperFlow <contato@operflow.com.br>",
+      from: "Operflow <contato@operflow.com.br>",
       to: "contato@curso.dev",
       subject: "Assunto do último email enviado",
       text: "Corpo do último email enviado.",

@@ -17,7 +17,7 @@ describe("PATCH /api/v1/users/[username]", () => {
       const createdUser = await orchestrator.createUser();
 
       const response = await fetch(
-        `http://localhost:3000/api/v1/users/${createdUser.username}`,
+        `${webserver.origin}/api/v1/users/${createdUser.username}`,
         {
           method: "PATCH",
           headers: {
@@ -49,7 +49,7 @@ describe("PATCH /api/v1/users/[username]", () => {
       const sessionObject = await orchestrator.createSession(activatedUser);
 
       const response = await fetch(
-        "http://localhost:3000/api/v1/users/UsuarioInexistente",
+        `${webserver.origin}/api/v1/users/UsuarioInexistente`,
         {
           method: "PATCH",
           headers: {
@@ -153,7 +153,7 @@ describe("PATCH /api/v1/users/[username]", () => {
       const sessionObject2 = await orchestrator.createSession(activatedUser2);
 
       const response = await fetch(
-        `http://localhost:3000/api/v1/users/${createdUser2.username}`,
+        `${webserver.origin}/api/v1/users/${createdUser2.username}`,
         {
           method: "PATCH",
           headers: {
@@ -183,7 +183,7 @@ describe("PATCH /api/v1/users/[username]", () => {
       const sessionObject = await orchestrator.createSession(activatedUser);
 
       const response = await fetch(
-        `http://localhost:3000/api/v1/users/${createdUser.username}`,
+        `${webserver.origin}/api/v1/users/${createdUser.username}`,
         {
           method: "PATCH",
           headers: {
@@ -221,7 +221,7 @@ describe("PATCH /api/v1/users/[username]", () => {
       const sessionObject = await orchestrator.createSession(activatedUser);
 
       const response = await fetch(
-        `http://localhost:3000/api/v1/users/${createdUser.username}`,
+        `${webserver.origin}/api/v1/users/${createdUser.username}`,
         {
           method: "PATCH",
           headers: {
@@ -265,7 +265,7 @@ describe("PATCH /api/v1/users/[username]", () => {
       const sessionObject = await orchestrator.createSession(activatedUser);
 
       const response = await fetch(
-        `http://localhost:3000/api/v1/users/${createdUser.username}`,
+        `${webserver.origin}/api/v1/users/${createdUser.username}`,
         {
           method: "PATCH",
           headers: {
@@ -311,30 +311,30 @@ describe("PATCH /api/v1/users/[username]", () => {
     });
   });
 
-  describe("Privilaged user", () => {
+  describe("Privileged user", () => {
     test("With `update:user:others` targeting `defaultUser`", async () => {
-      const privilagedUser = await orchestrator.createUser();
+      const privilegedUser = await orchestrator.createUser();
 
-      const activatedPrivilagedUser =
-        await orchestrator.activateUser(privilagedUser);
+      const activatedPrivilegedUser =
+        await orchestrator.activateUser(privilegedUser);
 
-      const privilagedUserSession = await orchestrator.createSession(
-        activatedPrivilagedUser,
+      const privilegedUserSession = await orchestrator.createSession(
+        activatedPrivilegedUser,
       );
 
-      await orchestrator.addFeaturesToUser(privilagedUser, [
+      await orchestrator.addFeaturesToUser(privilegedUser, [
         "update:user:others",
       ]);
 
       const defaultUser = await orchestrator.createUser();
 
       const response = await fetch(
-        `http://localhost:3000/api/v1/users/${defaultUser.username}`,
+        `${webserver.origin}/api/v1/users/${defaultUser.username}`,
         {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
-            Cookie: `session_id=${privilagedUserSession.token}`,
+            Cookie: `session_id=${privilegedUserSession.token}`,
           },
           body: JSON.stringify({
             username: "AlteradoPorPrivilegiado",

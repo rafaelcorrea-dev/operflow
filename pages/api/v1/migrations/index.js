@@ -21,7 +21,7 @@ async function getHandler(request, response) {
     pendingMigrations,
   );
 
-  response.status(200).json(secureOutputValues);
+  return response.status(200).json(secureOutputValues);
 }
 
 async function postHandler(request, response) {

@@ -79,7 +79,7 @@ function DatabaseStatus() {
         </Stack.Item>
         <Stack.Item grow>
           <Card>
-            <Card.Heading>PostgresSQL</Card.Heading>
+            <Card.Heading>PostgreSQL</Card.Heading>
             <Card.Description>{version}</Card.Description>
             <Card.Metadata>Versão em execução</Card.Metadata>
           </Card>

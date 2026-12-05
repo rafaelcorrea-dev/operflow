@@ -23,7 +23,7 @@ async function getHandler(request, response) {
     userFound,
   );
 
-  response.status(200).json(secureOutputValues);
+  return response.status(200).json(secureOutputValues);
 }
 
 async function patchHandler(request, response) {
@@ -49,5 +49,5 @@ async function patchHandler(request, response) {
     updatedUser,
   );
 
-  response.status(200).json(secureOutputValues);
+  return response.status(200).json(secureOutputValues);
 }

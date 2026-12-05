@@ -25,7 +25,7 @@ export default function ActivateUserPage() {
           },
         );
 
-        const activationReponseBody = await response.json();
+        const activationResponseBody = await response.json();
 
         if (response.status === 200) {
           setActivationStatus("success");
@@ -33,7 +33,7 @@ export default function ActivateUserPage() {
         }
 
         setErrorMessage(
-          `${activationReponseBody.message} ${activationReponseBody.action}`,
+          `${activationResponseBody.message} ${activationResponseBody.action}`,
         );
         setActivationStatus("failure");
       } catch {
