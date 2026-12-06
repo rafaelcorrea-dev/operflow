@@ -13,7 +13,7 @@ import session from "models/session.js";
 function onNoMatchHandler(request, response) {
   const publicErrorObject = new MethodNotAllowedError();
 
-  response.status(publicErrorObject.statusCode).json(publicErrorObject);
+  return response.status(publicErrorObject.statusCode).json(publicErrorObject);
 }
 
 function onErrorHandler(error, request, response) {
@@ -36,7 +36,7 @@ function onErrorHandler(error, request, response) {
 
   console.error(publicErrorObject);
 
-  response.status(publicErrorObject.statusCode).json(publicErrorObject);
+  return response.status(publicErrorObject.statusCode).json(publicErrorObject);
 }
 
 function setSessionCookie(sessionToken, response) {

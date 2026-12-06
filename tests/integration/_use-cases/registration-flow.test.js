@@ -10,37 +10,34 @@ beforeAll(async () => {
   await orchestrator.deleteAllEmails();
 });
 
-describe("Use case: Registration Flow (all successfull)", () => {
-  let createUserResonseBody;
+describe("Use case: Registration Flow (all successful)", () => {
+  let createUserResponseBody;
   let activationTokenId;
   let createdSessionResponseBody;
 
   test("Create user account", async () => {
-    const createUserResponse = await fetch(
-      "http://localhost:3000/api/v1/users",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          username: "RegistrationFlow",
-          email: "registration.flow@curso.dev",
-          password: "RegistrationFlowPassword",
-        }),
+    const createUserResponse = await fetch(`${webserver.origin}/api/v1/users`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
       },
-    );
+      body: JSON.stringify({
+        username: "RegistrationFlow",
+        email: "registration.flow@curso.dev",
+        password: "RegistrationFlowPassword",
+      }),
+    });
 
     expect(createUserResponse.status).toBe(201);
 
-    createUserResonseBody = await createUserResponse.json();
+    createUserResponseBody = await createUserResponse.json();
 
-    expect(createUserResonseBody).toEqual({
-      id: createUserResonseBody.id,
+    expect(createUserResponseBody).toEqual({
+      id: createUserResponseBody.id,
       username: "RegistrationFlow",
       features: ["read:activation_token"],
-      created_at: createUserResonseBody.created_at,
-      updated_at: createUserResonseBody.updated_at,
+      created_at: createUserResponseBody.created_at,
+      updated_at: createUserResponseBody.updated_at,
     });
   });
 
@@ -61,13 +58,13 @@ describe("Use case: Registration Flow (all successfull)", () => {
     const activationTokenObject =
       await activation.findOneValidById(activationTokenId);
 
-    expect(activationTokenObject.user_id).toBe(createUserResonseBody.id);
+    expect(activationTokenObject.user_id).toBe(createUserResponseBody.id);
     expect(activationTokenObject.used_at).toBe(null);
   });
 
   test("Activate account", async () => {
     const activationResponse = await fetch(
-      `http://localhost:3000/api/v1/activations/${activationTokenId}`,
+      `${webserver.origin}/api/v1/activations/${activationTokenId}`,
       {
         method: "PATCH",
       },
@@ -90,7 +87,7 @@ describe("Use case: Registration Flow (all successfull)", () => {
 
   test("Login", async () => {
     const createSessionsResponse = await fetch(
-      "http://localhost:3000/api/v1/sessions",
+      `${webserver.origin}/api/v1/sessions`,
       {
         method: "POST",
         headers: {
@@ -107,7 +104,7 @@ describe("Use case: Registration Flow (all successfull)", () => {
 
     createdSessionResponseBody = await createSessionsResponse.json();
 
-    expect(createdSessionResponseBody.user_id).toBe(createUserResonseBody.id);
+    expect(createdSessionResponseBody.user_id).toBe(createUserResponseBody.id);
   });
 
   test("Get user information", async () => {
@@ -121,6 +118,6 @@ describe("Use case: Registration Flow (all successfull)", () => {
 
     const userResponseBody = await userResponse.json();
 
-    expect(userResponseBody.id).toBe(createUserResonseBody.id);
+    expect(userResponseBody.id).toBe(createUserResponseBody.id);
   });
 });

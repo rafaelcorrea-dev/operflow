@@ -56,7 +56,7 @@ describe("POST /api/v1/migrations", () => {
   });
 
   describe("Privileged user", () => {
-    test("Running pending migrations", async () => {
+    test("With `create:migration`", async () => {
       const createdUser = await orchestrator.createUser();
       const activatedUser = await orchestrator.activateUser(createdUser);
       await orchestrator.addFeaturesToUser(createdUser, ["create:migration"]);

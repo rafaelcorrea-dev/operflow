@@ -24,7 +24,7 @@ async function injectAuthenticatedUser(request) {
   };
 }
 
-async function injectAnonymousUser(request) {
+function injectAnonymousUser(request) {
   const anonymousUser = user.createAnonymous();
 
   request.context = {

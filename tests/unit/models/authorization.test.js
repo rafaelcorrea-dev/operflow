@@ -20,7 +20,7 @@ describe("models/authorization.js", () => {
         features: [],
       };
 
-      expect(() => authorization.can(createdUser, "unkown:feature")).toThrow(
+      expect(() => authorization.can(createdUser, "unknown:feature")).toThrow(
         InternalServerError,
       );
     });
@@ -55,7 +55,7 @@ describe("models/authorization.js", () => {
       };
 
       expect(() =>
-        authorization.filterOutput(createdUser, "unkown:feature"),
+        authorization.filterOutput(createdUser, "unknown:feature"),
       ).toThrow(InternalServerError);
     });
 
